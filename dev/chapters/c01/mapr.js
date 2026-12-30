@@ -1,0 +1,11 @@
+ const HZ=[9.57,54.49],SE=[.15,49.45],BO=[-1.99,46.97],FLA=[2.9,51.28],PA=[2.35,48.86],RO=[1.1,49.44];
+ const blu=()=>new THREE.MeshPhongMaterial({color:'#7ab4ff',emissive:'#1f4a9a',depthTest:false,transparent:true}),orn=()=>new THREE.MeshPhongMaterial({color:'#ffb050',emissive:'#8a4a10',depthTest:false,transparent:true});
+ const R={};
+ R.nd=grp(hring(...RO,'#ffd25a',1.0));
+ R.vik=grp(route([[8.0,57.6],[6.2,55.8],[4.4,53.6],[2.4,51.8],[1.0,50.5],[.0,49.75]],red,.22),route([[5.0,59.4],[2.8,57.6],[1.2,55.4],[1.0,53.6]],red,.22));
+ R.heze=grp(route([[9.4,57.95],[10.9,57.8],[11.3,56.9],[11.0,55.9],[10.95,55.3],[10.7,54.75],[10.05,54.6]],blu(),.13));R.heze.add(hring(...HZ,'#ffd25a',1.0));R.heze.children[1].userData.at=1;
+ R.frank=grp();
+ R.miti=grp(route([[8.0,57.3],[7.2,55.6],[6.0,54.2],[4.4,53.2],[3.6,52.2],[3.05,51.55]],red,.13));R.miti.add(hring(...FLA,'#ffd25a',.9));R.miti.children[1].userData.at=1;
+ R.sein=grp(route([[2.75,51.4],[1.75,51.05],[1.3,50.5],[.9,50.1],[.25,49.75],[.0,49.5]],red,.09));R.sein.add(hring(...SE,'#ffd25a',.6));R.sein.children[1].userData.at=1;
+ R.aki=grp(route([[-.1,49.6],[-1.2,49.95],[-2.4,49.6],[-4.2,49.1],[-5.3,48.4],[-4.9,47.6],[-3.4,47.0],[-2.35,46.95]],red,.12));R.aki.add(hring(...BO,'#ffd25a',.8));R.aki.children[1].userData.at=1;
+ R.tugi=grp();
