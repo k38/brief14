@@ -24,6 +24,6 @@ function decorSN(g){SN_G=g;SN_B=[];g.userData.fires=[];const np=o=>o.traverse(q=
  /* のろし */{const u=kemuri(g,4.6,5.2,-17.4,{s:1.6,h:4.6,a:.7,c:'#55504c',n:10,dx:1.4,v:.09});g.userData.noro=u;}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='P'&&rnd()<.55)for(let k=0;k<4;k++){const m=mesh(cone(.018,.15,4),M(k%2?'#a4a663':'#848f52'),p.x+rr(-.45,.45),.07,p.z+rr(-.45,.45),false);np(m);g.add(m);}
   if(y>4&&y<9&&rnd()<.5){const m=mesh(HX8(),M('#b8a26e'),0,0,0,false);ad(m,p.x+rr(-.25,.25),.012,p.z+rr(-.25,.25));m.scale.set(rr(.4,.8),1,rr(.12,.3));if(rnd()<.4)ad(mesh(sph(.03,6,4),M('#f0e8d8')),p.x+rr(-.4,.4),.02,p.z+rr(-.4,.4));}}
- /* 海と、波うちぎわ。盤の下の砂浜 */{const s=mesh(new THREE.PlaneGeometry(60,6.6).rotateX(-Math.PI/2),M('#cdb985'),0,-.012,H/2-1.7,false);np(s);g.add(s);const w=mizuK(90,26,0,.004,H/2+13.6);w.userData.iro('#4f8492','#4f8492','#6d9aa6','#f6faf6',.4,1);np(w);g.add(w);const k=kisi(g,H/2+.72,-1,'#cdb985',{sd:3807,c:'#d0bd8c',c2:'#a8946a',nr:0});np(k);}
+ /* 海と、波うちぎわ。盤の下の砂浜 */{const s=mesh(new THREE.PlaneGeometry(60,6.6).rotateX(-Math.PI/2),M('#cdb985'),0,-.012,H/2-1.7,false);np(s);g.add(s);const w=mizuK(90,26,0,.004,H/2+13.6);w.userData.iro('#4f8492','#4f8492','#6d9aa6','#f6faf6',.4,1);np(w);g.add(w);const k=kisi(g,H/2+.72,-1,'#cdb985',{sd:3807,c:'#d0bd8c',c2:'#a8946a',nr:0,na:0,wy:.012});np(k);}
  /* 左の船と、右の船。へさきを陸へ */for(const [x,k] of [[-2,1],[3,2]]){const b=kogi9({sail:0,k});ad(b,x,-.05,H/2+2.75,0,.8);SN_B.push(b);}
  ad(hata('#a8382e'),-.2,0,H/2+.35,0,1.2);}

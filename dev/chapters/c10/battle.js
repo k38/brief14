@@ -24,7 +24,7 @@ async function turnYO(){const t=F.turn;S.busy=true;
  if(t===6){spawnU(bu({id:'c1',side:'e',ban:null,name:'馬に乗った兵',sk:'frk1',cav:1,col:'bay',x:7,y:2,mhp:20,atk:8,def:4,mov:5,mode:'atk',popT:'騎馬！'}),Y);await talk(T10SB);}
  S.busy=false;render();}
 function decorYO(g){g.userData.fires=[];const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r=0,s=1)=>{place(o,x,y,z,r,s);np(o);g.add(o);return o;},T=-H/2;
- g.add(stars(150));{const w=mizuK(70,7,0,-.0,T-5.2);w.userData.iro('#1e3448','#2e4c60','#5a7a90','#a8c0d0',.4,30);w.traverse(o=>{o.castShadow=o.receiveShadow=false;});np(w);g.add(w);}
+ g.add(stars(150));{const w=mizuK(70,7,0,-.0,T-5.2);w.userData.iro('#1e3448','#2e4c60','#5a7a90','#a8c0d0',.4,30);w.traverse(o=>{o.castShadow=o.receiveShadow=false;});np(w);g.add(w);ganB(g,[[-34,T-1.7],[-14,T-1.8],[-5,T-1.66],[0,T-1.76],[5,T-1.66],[14,T-1.8],[34,T-1.7]],{e:1,sd:10055,gc:'#6c7048',suna:'#8a7e5c',wy:.0,w:1.4,ns:40,na:40});}
  for(const [x,z] of [[-1.7,T-1.0],[1.7,T-1.0]])ad(hata('#a8382e'),x,0,z,0,1.1);for(const [x,k,r] of [[-.9,1,.5],[1.2,0,.4]])ad(kogi9({sail:-1,k}),x,-.05,T-3.4,Math.PI/2+r-.4,.62);
  for(let i=0;i<34;i++){const s=i%2?1:-1;ad(kigi(rr(1.0,1.6),['#4e6444','#5a6e48','#48603e'][i%3]),s*(W/2+rr(.8,6)),0,rr(T-1.4,H/2+1));}
  /* 敵の陣の天幕と、奥の町 */for(const [x,z,r,c] of [[-W/2-1.6,-1.6,.4,'#a89c86'],[W/2+1.7,-2.4,-.4,'#a89c86'],[-W/2-2.0,1.4,.5,'#b8ae96'],[W/2+1.9,1.0,-.5,'#b8ae96']])ad(tento(c),x,0,z,r,.95);

@@ -29,6 +29,7 @@ async function turnPT(){const t=F.turn;S.busy=true;U.forEach(u=>{if(u.pin)u.done
  S.busy=false;render();}
 function decorPT(g){g.userData.fires=[];g.children.forEach(o=>{if(o.isDirectionalLight){o.color.set('#fff1d6');o.intensity=.78;}});const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r=0,s=1)=>{place(o,x,y,z,r,s);np(o);g.add(o);return o;},T=-H/2;
  const wa=(w,l,x,z)=>{const q=mizuK(w,l,x,.014,z);q.userData.iro('#4c7886','#5a8896','#7ca4ae','#eef6f4',.4,30);q.traverse(o=>{o.castShadow=o.receiveShadow=false;});ad(q,q.position.x,q.position.y,q.position.z,q.rotation.y);};wa(60,16,0,T-6);wa(12,20,-W/2-6.05,T+12);
+ /* 岸：塔の足もとの川ぎわと、左の船つき場 */ganB(g,[[-30,T+2.05],[-16,T+2.0],[-W/2-.05,T+2.04],[-1.02,T+2.0]],{e:1,sd:7051,gc:'#93975a',gap:x=>x<-W/2-.1,ns:14,na:12});ganB(g,[[1.02,T+2.0],[W/2,T+2.04],[14,T+1.9],[28,T+2.05]],{e:1,sd:7053,gc:'#93975a',ns:26,na:26});ganB(g,[[-W/2-.02,T+2.0],[-W/2-.05,T+8],[-W/2-.02,T+16],[-W/2-.05,T+22]],{e:-1,sd:7055,gc:'#93975a',ns:34,na:28});
  /* 橋と塔、むこうの島の壁 */ad(tou7M(1),0,0,T+2.0,0,.66);ad(hasi7(9),0,0,T+1.1,0,.8);for(let i=-3;i<=3;i++)if(i)ad(jouBf(2,1.3),i*2.0,0,T-6.4);ad(monB2f(1.4),0,0,T-6.4);for(const [x,v] of [[-3.4,0],[-1.9,2],[2.0,1],[3.8,0]])ad(kominka(v),x,.5,T-8.0,.1*x,1.1);
  for(const [z,k] of [[2.6,1],[3.8,0],[5.0,2]])ad(kogi9({sail:-1,k}),-W/2-.55,-.02,z-.1,.06,.6);
  for(let i=0;i<22;i++)ad(kigi(rr(1.0,1.6),['#a0803e','#8a8a4e','#b0743a'][i%3]),W/2+rr(1.0,6),0,rr(T+2,5));

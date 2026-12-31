@@ -35,7 +35,7 @@ async function turnKW(){const t=F.turn;S.busy=true;await susumu12();
  S.busy=false;render();}
 function decorKW(g){g.userData.fires=[];const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r=0,s=1)=>{place(o,x,y,z,r,s);np(o);g.add(o);return o;},T=-H/2;for(const k in KWM)delete KWM[k];
  {const q=mizuK(4,46,0,.012,-4);q.userData.iro('#457482','#5a8896','#86acb4','#eef6f4',.4,-34);q.traverse(o=>{o.castShadow=o.receiveShadow=false;});np(q);g.add(q);}
- /* 岸の砂と石 */ad(baked('kisi12',()=>{const f=new THREE.Group(),r=RN(12071);for(const s of [-1,1])for(let i=0;i<110;i++){const z=-13+i*.21,m=mesh(RK(),M(['#a89a76','#8e8468','#b8aa86','#7e8a58'][i%4]),s*(2.02+r()*.12),.02,z+r()*.2);m.scale.set(.5+r()*.5,.25+r()*.3,.5+r()*.6);f.add(m);}return f;}),0,0,0);
+ /* 両岸 */for(const s of [-1,1]){const P=[];for(let z=-27;z<=19;z++)P.push([s*(2.03+Math.sin(z*.6+s)*.04),z]);ganB(g,P,{e:s>0?-1:1,sd:12071+s,gc:'#93a05c',ns:64,na:54});}
  for(let x=2;x<6;x++){const p=wp(x,TNG),o=ad(tunagi12(),p.x,0,p.z);vis(o,0);KWM[x]={o};for(const [dx,dz,w,d] of [[0,-.46,.94,.05],[0,.46,.94,.05],[-.46,0,.05,.94],[.46,0,.05,.94]])ad(mesh(box(w,.012,d),BM('#ffe08a'),0,0,0,false),p.x+dx,.03,p.z+dz);}
  /* 岸のくい（くさりのはし） */for(const s of [-1,1])for(const e of [-.3,.3])ad((()=>{const f=new THREE.Group();cy(f,.07,.08,.6,'#5e4329',0,.28,0,0,0,0,8);cy(f,.085,.085,.08,'#5a5e64',0,.36,0,0,0,0,8);return f;})(),s*2.12,0,wp(0,TNG).z+e);
  for(let i=0;i<36;i++){const s=i%2?1:-1;ad(kigi(rr(1.1,1.7),['#6c8a4a','#7c965a','#647f45'][i%3]),s*(W/2+rr(.8,6)),0,rr(T-5,H/2+1));}
