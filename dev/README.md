@@ -3,7 +3,7 @@
 土台は「ノルマン・コンクエスト」（k38/brief12、12/30 の main `783dd1c`）。場面・台本・戦い・記録は新しく作り、しくみと部品だけを写した。顔の部品 `kaolib.js` はカール大帝（k38/brief13）から。**brief12・brief13 には手を入れない。**
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** `chapters/c01/` を直して `python3 chapters/ch01.py && python3 build.py && node --check /tmp/g.js`。新しい章は `chapters/ch10.py`・`c10/` を足す（道具は `chapters/lib.py`、手本は `ch09.py`）。
+- **`src.html` は、じかに書きかえない。** `chapters/c01/` を直して `python3 chapters/ch01.py && python3 build.py && node --check /tmp/g.js`。新しい章は `chapters/ch11.py`・`c11/` を足す（道具は `chapters/lib.py`、手本は `ch10.py`）。
 - 公開：`tools/ship.sh "題"`（brief14 に push される。記録の写真 `kiroku/` も作り直す）。保存の名前は `rollo_v1`。
 - 曲：物語 `bgm/shield.mp3`（Shadow of the Shield Wall）、戦い `bgm/gale.mp3`（Iron Against the Gale）。勝ち・負け・「政敵」はシリーズ共通。
 - 章の案と事実メモは、プロジェクトの資料「試作22_ロロ」。
@@ -11,7 +11,7 @@
 - 部品：`nagaya(k)` 北の長い家、`kogi9({k,sail,cr,ryu,tate,aki,nuku})` 人の乗る船（`cr` こぐ人、`aki` 空いた席、動きは `kogu9`）、`ryusen` 遠くの船、`kaiM` かい、`hosizao` 干し魚、`amiM` あみ、`itidai` 市の台、`miharu` 見はり台、`nagaro` 長い炉、`sunaG`・`umiW` 砂浜と海。立ち絵の服は `kitaF`（北の人）`onnaF`（女の人のブローチ）。
 - 丸い盾に `s2` だけ書くと十字のもようになる。北の人の盾には `sp:'h'` をつける。
 - 第1章の戦い：`esc:4`。水くみの仲間 `ref`（移2）を4部隊、`u` へ。4ターンめに右の船が出て、右の `u` が砂 `s` になる（`turnSN`）。同じターンに守りの隊長。自動：`bot.py 1 attack` で4ターン・評価S、`end` は敗北。
-- **組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 build.py && node --check /tmp/g.js`**（章がふえたら続けて順に）。
+- **組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py && python3 chapters/ch09.py && python3 chapters/ch10.py && python3 build.py && node --check /tmp/g.js`**（章がふえたら続けて順に）。
 - 第2章（`ch02.py`・`c02/`）：場面 `kud`(base 841年の川/kisi 両岸の軍/kae 銀をつんで帰る) `rou`(base 焼けたルーアン/toku 買いもどし) `den`（サン・ドニの教会の中） `kis`（戦いのあとの岸） `par`(base 島の町/naka 人のいない町/jin 病の陣/yoru ウルフの天幕/gin 銀の山と作業)。地図 rou2/par2/kae2。`bubun.js` は、ほかのゲームから写した部品（`basiF` 教会、`yakeie`・`yakeA`・`yakeK` 焼けあと、`watasi` わたし舟）。
 - 第2章の部品：`teboK(key,x,s,色)` 川の土手（奥へのびる岸）、`ginY(0|1)` 銀の山、`tenbinM` てんびん、`nemuru(q,人,x,z,r)` 毛皮をかけてあおむけにねる人（頭は +z）。`kogi9({tomo:0})`＝ともの、うずまきなし。`gun(…,'fk')`＝9世紀のフランクの兵（丸い盾）。**`gun` の `'f'` はたこ形の盾なので、このゲームでは使わない。**
 - 人：大人のトーケ `tokh`（戦い `tokk2`、すわる `toks:sit`、立ち絵 `toke2`・`toke2s`）、年をとったウルフ `uloh`（`ulo`、`ulf2`・`ulf2n`）、エギル `egih`（少年）`egih2`（大人、`egk`、`egi`・`egi2`・`egi2s`）、レギンヘリ `regh`/`regk`、王シャルル `sya`、修道士 `gr`・`p9`。
@@ -39,6 +39,10 @@
 - 第9章（`ch09.py`・`c09/`）：場面 `bay9`（バイユーの壁。base 昼/yoru 夜明け前/ato 門のあいた朝） `nak9`（町の中の一室） `ru9`（ルーアンの教会、屋根がそろった） `ie9`（ロロの家。base/ko ギヨームのいる家） `hat9`（麦畑）。地図 ba9。部品 `pan9()` 皿のパン。人：ベランジェ `beh`（戦い `bek`）、ポッパ `poh`（立ち絵 `po9`・`po92` おこった顔）、子ギヨーム `gih`、はしごの仲間 `has9`。
 - 第9章の戦い `bai90`：壁の見はり（`mih`、3部隊）が、ターンのはじめに `hasiru9` で味方の多いほう（左・門・右。手前3段の数）へ走る。見はりのいない `Y` の下で、`hasi` の部隊が「はしごをかける」（`ume` のしくみ）と `g` になり、`capt:'I'`（かんぬき）に1部隊着けば勝ち。`mih` の部隊は、足どめ（`zoc`）をしない。13ターンめで負け。自動：`bot.py 9 hikitu`（左に集めて、右からはしご）で5ターン・評価A、`attack`・`end` は敗北。
 - 盤の上の部隊をなめらかに横へ動かす時、`wp` に小数のマスを入れるとエラーになる。もとのマスの `wp` に足す。
+- 第10章（`ch10.py`・`c10/`）：場面 `sya10`（シャルトル。base 昼/kou 司教が衣をかかげて打って出る） `oka10`（夜の丘と、たき火の輪） `kaw10`（夜明けの川岸） `pal10`（王のやかた）。地図 si10。`hat9:oi`＝年をとったロロとエイナルの畑（第9章の最後）。部品 `tunoM()` 角笛。
+- **ここから、ロロとエイナルは年をとった姿**：人形 `rolg`・`rolg2`（よろい）・`rolgk`（戦い）、`eing`・`eingk`。立ち絵 `rolo3`・`rolo3s`、`ein3`。関係図は `CHART` に `as:{rolo:{por:'rolo3'},ein:{por:'ein3'}}` と書くと、その章だけ顔が変わる。
+- 人：ハルドル `halh`（`hal10`）、若い仲間 `wkk1`・`wkk2`、角笛 `tun1`、司教 `gant`、エブル `ebk`、伯ロベール `robh`、王シャルル3世 `kar10:sit`（`sh10`）、大司教フランコ `frah`（`fk10`）。
+- 第10章の戦い `syat10`：`night:true`・`nightK`（夜の明るさ 0〜1）。見はり（`akari:1`）は、2マスのあかりの輪に入った部隊を攻める（`mode:'hold'`）。角笛（`fue`＝残りの回数）は、どの戦いでも使える行動ボタン `act9:{L,can,go}` で作った。6マス以内の見はりが `mode:'goal'` になり、つぎの敵のターンだけ音のほうへ走る。`YOA10`＝10ターンめで夜明けの負け。自動：`bot.py 10 fue` で8ターン・評価A、`attack`・`end` は敗北。
 
 ---
 （ここから下は、brief12 と、その前の brief6 から引きついだ説明。場面と章の話は、このゲームにはない）
