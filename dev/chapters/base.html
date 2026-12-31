@@ -2611,7 +2611,7 @@ async function checkEnd(){
 }
 async function lose(w){
  F.over=true;S.phase='x';reset();render();bgmForce('defeat');
- const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist">${w===BD.vipLose&&BD.vipHist||w===BD.bLose&&BD.bHist||LOSEH}</div><p class="sm">${LOSETIP[BD.id]||''}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
+ const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist">${w===BD.vipLose&&BD.vipHist||w===BD.bLose&&BD.bHist||(/^(seine|kisib|simab)$/.test(BD.id)?LOSEH:'<b>この時代</b>'+BD.fail.unrest.hist)}</div><p class="sm">${LOSETIP[BD.id]||''}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
  if(v==='re')startBattle(BD.id,true);else toTitle();
 }
 const PSIDE='味方';
@@ -2830,7 +2830,7 @@ function resultDialog(sc,why){return new Promise(async res=>{
  let skip=false;r.onclick=()=>{skip=true;};
  await wait(450);await countUp($('#rs1'),$('#rs1b'),v1,skip?.01:.9);await wait(skip?0:200);await countUp($('#rs2'),$('#rs2b'),v2,skip?.01:.9);await wait(skip?0:400);
  g.classList.add(sc.g,'on');await wait(380);const rb=$('#rb');rb.classList.remove('shake');void rb.offsetWidth;rb.classList.add('shake');
- if(why)$('#rnote').textContent=why==='unrest'?'兵の戦意が低すぎる……':'戦いが長引きすぎた……';
+ if(why)$('#rnote').textContent=why==='unrest'?'仲間を失いすぎた……':'戦いが長引きすぎた……';
  await wait(300);go.classList.add('on');r.onclick=null;
  go.onclick=e=>{e.stopPropagation();r.classList.remove('on');go.onclick=null;res();};
 });}
@@ -2843,7 +2843,7 @@ async function win(fw){
  await resultDialog(sc,why);
  hideBattleUI();
  if(why){
-  const f=Object.assign({},FAIL[why],(BD.fail||{})[why]);await talk(f.lines.map(l=>l.tag?Object.assign({},l,{tag:[BD.era,l.tag[1]]}):l));
+  const f=Object.assign({},FAIL[why],(FAILX[BD.id]||{})[why],(BD.fail||{})[why]);await talk(f.lines.map(l=>l.tag?Object.assign({},l,{tag:[BD.era,l.tag[1]]}):l));
   const v=await card(`<div class="ntc"><div class="seal">${f.seal||'陣'}</div><small>${f.from}</small><h2>${f.title}</h2><p>${f.msg}</p></div><div class="hist"><b>史実では</b>${f.hist}</div><p class="sm">${f.tip}</p>`,[['もう一度戦う','re'],['タイトルへ','ti']]);
   if(v==='re')startBattle(BD.id,true);else toTitle();return;
  }
