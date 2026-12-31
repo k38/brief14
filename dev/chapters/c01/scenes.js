@@ -15,15 +15,15 @@ const funeB=(part,ho=0)=>baked('fune5'+part+ho,()=>{const g=new THREE.Group(),r=
 /* 船のまわりの白い波。船と同じ場所・向き・大きさに置く */
 const awa5=()=>baked('awa5',()=>{const g=new THREE.Group(),r=RN(6031);for(let i=0;i<60;i++){const t=-.95+i/59*1.95,s=i%2?1:-1,tt=Math.max(-.9,Math.min(.9,t)),k0=FN.k(tt),w=(k0>.16?.02:fnP(tt,Math.pow((.17-k0)/(FN.s(tt)-k0),1/1.5))[0])+.035+(t>0?t*.1:0)+r()*.05,m=mesh(HX8(),M(['#e8f0f0','#c8dade','#f4f8f6'][i%3]),s*w,i*.0004,t*2.7+(t>.9?.3:0));m.scale.set(.03+r()*.05,1,.1+r()*.2);m.rotation.y=s*t*.35;g.add(m);}return g;},null,false);
 /* へさきとともの、うずまきの柱。竜の頭（ryu=1）か、うずまき（0）。舟べりには、丸い盾 */
-const hesaki=(ryu,tate)=>baked('hesaki'+ryu+tate,()=>{const g=new THREE.Group(),c='#6a4426',d='#54341e',y=FN.s(1)+.24;
+const hesaki=(ryu,tate,tomo=1)=>baked('hesaki'+ryu+tate+tomo,()=>{const g=new THREE.Group(),c='#6a4426',d='#54341e',y=FN.s(1)+.24;
  const uz=(e,k)=>{let p=[0,y,e*2.86];for(let i=1;i<=13;i++){const a=i*.42,R=.27*(1-i/19),q=[0,y+.34+Math.sin(a-1.57)*R,e*(2.98+.02+Math.cos(a-1.57)*R-.0)];segM(g,p,q,.085-i*.003,.075-i*.003,i%2?c:d);p=q;}};
- if(ryu){const e=-1;segM(g,[0,y,e*2.86],[0,y+.36,e*2.98],.085,.085,c);segM(g,[0,y+.36,e*2.98],[0,y+.56,e*3.1],.085,.1,c);segM(g,[0,y+.54,e*3.06],[0,y+.6,e*3.42],.1,.07,c);segM(g,[0,y+.48,e*3.12],[0,y+.45,e*3.36],.05,.04,d);for(const s of [-1,1]){sp(g,.021,'#e8c04a',s*.052,y+.63,e*3.16);segM(g,[s*.03,y+.64,e*3.06],[s*.07,y+.78,e*2.96],.025,.02,d);}for(let i=0;i<5;i++)bx(g,.02,.08,.06,'#a83028',0,y+.1+i*.11,e*(2.84+i*.035),e*-.3);}else uz(-1);uz(1);
+ if(ryu){const e=-1;segM(g,[0,y,e*2.86],[0,y+.36,e*2.98],.085,.085,c);segM(g,[0,y+.36,e*2.98],[0,y+.56,e*3.1],.085,.1,c);segM(g,[0,y+.54,e*3.06],[0,y+.6,e*3.42],.1,.07,c);segM(g,[0,y+.48,e*3.12],[0,y+.45,e*3.36],.05,.04,d);for(const s of [-1,1]){sp(g,.021,'#e8c04a',s*.052,y+.63,e*3.16);segM(g,[s*.03,y+.64,e*3.06],[s*.07,y+.78,e*2.96],.025,.02,d);}for(let i=0;i<5;i++)bx(g,.02,.08,.06,'#a83028',0,y+.1+i*.11,e*(2.84+i*.035),e*-.3);}else uz(-1);if(tomo)uz(1);/* tomo=0：ともの、うずまきなし（うしろから見る場面で、人をかくさない） */
  if(tate)for(let i=-4;i<=4;i++)for(const s of [-1,1]){const t=i*.155,p=fnP(t,.93,.03),q=mesh(cyl(.155,.155,.03,12),M(['#a8382e','#d8b45a','#3f5f7a','#5a6a44','#e0d4b4'][(i+9+(s>0?2:0))%5]),s*(p[0]+.02),p[1]+.03,p[2]);q.rotation.z=Math.PI/2;g.add(q);sp(g,.036,'#aab0b6',s*(p[0]+.045),p[1]+.03,p[2],.7,1,1);}
  return g;});
 /* かい（オール）。根もとを中心に回す */
 const kaiM=()=>baked('kai9',()=>{const g=new THREE.Group();cy(g,.017,.02,1.75,'#a8814e',.6,0,0,0,0,Math.PI/2,6);bx(g,.36,.016,.1,'#96703f',1.5,0,0);sp(g,.026,'#8a6438',-.28,0,0);return g;});
 /* 人の乗る船。o.k 帆の色 o.sail 0 帆をたたむ/1 風をうけた帆/-1 帆柱なし o.cr こぐ人をのせる o.ryu 竜の頭 o.tate 舟べりの盾 o.aki 空いた席（右の前から数えて） */
-function kogi9(o={}){const g=new THREE.Group(),K=[];for(let i=0;i<8;i++)g.add(funeB(i));if(o.sail!==-1)g.add(funeB(8,o.sail?(o.k||0):10+(o.k||0)));g.add(hesaki(o.ryu===0?0:1,o.tate===0?0:1));
+function kogi9(o={}){const g=new THREE.Group(),K=[];for(let i=0;i<8;i++)g.add(funeB(i));if(o.sail!==-1)g.add(funeB(8,o.sail?(o.k||0):10+(o.k||0)));g.add(hesaki(o.ryu===0?0:1,o.tate===0?0:1,o.tomo===0?0:1));
  if(o.cr){const L=['kog1','kog2','kog3','kog4','kog5','kog6'];let n=0;for(let i=0;i<5;i++)for(const s of [-1,1]){const z=-1.65+i*.6,id=n++,no=(o.aki||[]).includes(id);if(!no&&!(o.nuku||[]).includes(id)){const m=soldier(L[(id*5+(o.k||0))%6]);place(m,s*.25,.1,z,Math.PI,.86);m.userData.b=i*.1;g.add(m);K.push([m,s,1]);}const a=new THREE.Group();a.add(kaiM());const p=fnP(z/2.7,.95,.02);a.position.set(s*(p[0]-.02),p[1]+.05,z-.12);a.rotation.order='YXZ';a.rotation.y=s>0?0:Math.PI;a.userData={b:i*.1,s,up:no};g.add(a);K.push([a,s,0]);}}
  g.userData.K=K;return g;}
 /* こぐ動き。みんなで、そろえて */

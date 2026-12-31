@@ -27,6 +27,11 @@ async def main():
               for q in range(await pg.locator('#wk .opt:not([data-v=ok])').count()):
                 await pg.locator('#wk .opt:not([data-v=ok])').nth(q).click();await pg.wait_for_timeout(1500);await pg.screenshot(path=f'/tmp/st_{CI}_wn{q}.png');await J('#wk .wkgo');await pg.wait_for_timeout(500)
             await J('#wk .opt[data-v=ok]');await pg.wait_for_timeout(1200);await pg.screenshot(path=f'/tmp/st_{CI}_wok.png');continue
+          if await pg.locator('#wk .gn').count():   # 第2章「銀をはかる」：重すぎる物をのせてから、正しい組み合わせにする
+            r=int((await pg.inner_text('#wk .wkday')).split('／')[0].split('　')[-1])-1
+            for v in [[1,0,1,2],[1,0,1,2],[0,4,0,4,1,2,3]][r]:
+              await J(f"#wk .gn[data-v='{v}']");await pg.wait_for_timeout(350);await pg.screenshot(path=f'/tmp/st_{CI}_gin{r}_{v}.png')
+            await pg.wait_for_timeout(1600);continue
           if await pg.locator('#wk .gauge').count() and not await pg.locator('#wk .wkgo[disabled]').count():
             await pg.screenshot(path=f'/tmp/st_{CI}_g{k}.png')
             await pg.evaluate("()=>new Promise(r=>{const f=()=>{const u=document.querySelector('#wk u');if(!u){r();return;}if(parseFloat(u.style.left)>84){document.querySelector('#wk .wkgo').click();r();}else setTimeout(f,4);};f();})")

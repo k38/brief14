@@ -10,6 +10,7 @@ DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.
  /*GATEHOLD*/if(MAP.some(r=>r.includes('k'))&&(u.id==='g1'||u.id==='g2')){const gx=u.id==='g1'?4:3;let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);const q=Math.abs(x-gx)+Math.abs(y-7);if(!b||q<b[2])b=[x,y,q];}return [b[0],b[1]];}
  const Z=0,V=MAP.some(r=>r.includes('u')),vip=U.find(o=>o.vip&&!o.gone);if((V||Z)&&(u.vip||u.ref||(!F.cart&&MAP.some(r=>r.includes('z'))))){const d=BF(c=>c===(F.cart||u.vip||u.ref?'u':'z'));const pick=u.vip||u.ref||((MAP[2].includes('G')||MAP[0].includes('G'))&&u.id==='hero'&&F.turn>2)?2:.45;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=Math.min(9,...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));const s=(d[k]??50)*pick+(u.vip||u.ref?0:D*.8);if(!best||s<best.s)best={s,x,y};}return [best.x,best.y];}
  const near=U.filter(o=>o.side==='r'&&!o.gone&&!o.ld).sort((a,b)=>hs?Math.abs(a.x-hs[0])+Math.abs(a.y-hs[1])-Math.abs(b.x-hs[0])-Math.abs(b.y-hs[1]):0).slice(0,2);
+ /*決めたマスへ行く部隊（第2章 fusagu＝わたし場をふさぐ）*/if(window.__sasu&&window.__sasu[u.id]&&!weak){const [gx,gy]=window.__sasu[u.id];let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number),q=Math.abs(x-gx)+Math.abs(y-gy);if(!b||q<b[2])b=[x,y,q];}return [b[0],b[1]];}
  /*陣や町のマスをめざす部隊*/if(window.__capt&&window.__capt.ids.includes(u.id)&&!weak){const d=BF(c=>c===window.__capt.c);let b=null;for(const kk of S.R.keys()){const q=d[kk]??99;if(!b||q<b[1])b=[kk,q];}return b[0].split(',').map(Number);}
  for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=l=>l.length?Math.min(...l.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y))):9;let s=D(es)*1.0+(u.ld?.0:.3)*D(rd);if(u.pila>0&&u.hp<u.mhp*.8)s=Math.abs(D(es)-2)*2;
   if(D(es)===1)s-=es.filter(e=>Math.abs(e.x-x)+Math.abs(e.y-y)===1).some(e=>e.ridge||U.some(o=>o.side==='r'&&!o.gone&&o!==u&&Math.abs(o.x-e.x)+Math.abs(o.y-e.y)===1))?1.5:.4;
@@ -39,9 +40,10 @@ async def main():
     await pg.evaluate("localStorage.setItem('rollo_v1',JSON.stringify({clear:{},best:{},seen:{ev:{},pp:{},intro:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500);await pg.add_style_tag(content='#dbgB{display:none!important}')
     await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v=b{CI}]')
-    CAPT={'2':"{c:'I',ids:['s1','s2','k1','fi','ro']}",'12':"{c:'I',ids:['s1','s2','d1','g1','li']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
+    CAPT={'12':"{c:'I',ids:['s1','s2','d1','g1','li']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     if MODE=='miru': await pg.evaluate("()=>{window.__miru=1;window.__capt={c:'I',ids:['li','k1','k2','s1','s2','g1']}}")
+    if MODE=='fusagu': await pg.evaluate("()=>{window.__sasu={ul:[1,5],eg:[1,2]}}")
     if MODE=='aruku': await pg.evaluate('()=>{window.__aruku=1}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
     async def shot(f): await pg.evaluate('()=>{window.__nodraw=0}');await pg.wait_for_timeout(700);await pg.screenshot(path=f);await pg.evaluate('()=>{window.__nodraw=1}')
