@@ -796,7 +796,7 @@ function buildMask(){
  maskW=1500;maskH=Math.round(1500*MH/MW);const c=document.createElement('canvas');c.width=maskW;c.height=maskH;const x=c.getContext('2d',{willReadFrequently:true});
  x.fillStyle='#000';x.fillRect(0,0,maskW,maskH);
  const fill=(rs,col)=>{x.fillStyle=col;for(const r of rs){x.beginPath();r.forEach(([lo,la],i)=>{const px=(lo-LON0)/(LON1-LON0)*maskW,py=(LAT1-la)/(LAT1-LAT0)*maskH;i?x.lineTo(px,py):x.moveTo(px,py);});x.closePath();x.fill();}};
- fill(LAND,'#fff');fill(HOLES,'#000');fill(LAKES,'#000');
+ fill(LAND,'#fff');fill(HOLES,'#000');fill(LAKES,'#000');fill(RIKU8,'#fff');
  const d=x.getImageData(0,0,maskW,maskH).data;let a=new Float32Array(maskW*maskH);for(let i=0;i<a.length;i++)a[i]=d[i*4]/255;
  const blur=(src,r)=>{const t=new Float32Array(src.length),o=new Float32Array(src.length);
   for(let y=0;y<maskH;y++)for(let x2=0;x2<maskW;x2++){let s=0,n=0;for(let k=-r;k<=r;k++){const xx=x2+k;if(xx>=0&&xx<maskW){s+=src[y*maskW+xx];n++;}}t[y*maskW+x2]=s/n;}
