@@ -43,6 +43,7 @@ async def main():
     CAPT={'12':"{c:'I',ids:['s1','s2','d1','g1','li']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     if MODE=='miru': await pg.evaluate("()=>{window.__miru=1;window.__capt={c:'I',ids:['li','k1','k2','s1','s2','g1']}}")
+    if MODE=='mamoru': await pg.evaluate("()=>{window.__sasu={v3:[3,8],v4:[4,8]}}")   # 第3章：2部隊を船つき場の前に残す
     if MODE=='fusagu': await pg.evaluate("()=>{window.__sasu={ul:[1,5],eg:[1,2]}}")
     if MODE=='aruku': await pg.evaluate('()=>{window.__aruku=1}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
