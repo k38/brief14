@@ -1772,7 +1772,7 @@ const CHART=[
   {a:'charl',b:'regi',l:'銀をはらう',m:.76,ev:'nana',t:'七千ポンドの銀をはらい、帰ってもらった。'},
   {a:'ramb',b:'lia',l:'買いもどす',ev:'minosiro',t:'サン・ドニの修道士たちは、68人を、銀26ポンドで買いもどした。'},
   {a:'toke2',b:'lia',l:'出会う',ev:'minosiro',t:'トーケの村の家にも、同じくらいの年の、むすめがいた。'},
-  {a:'regi',b:'toke2',l:'船団のかしら',ev:'pari845',t:'トーケは、レギンヘリの船団の、かじ取りの一人だった。'},
+  {a:'regi',b:'toke2',l:'船団のかしら',m:.62,ev:'pari845',t:'トーケは、レギンヘリの船団の、かじ取りの一人だった。'},
   {a:'ulf',b:'toke2',l:'さいごの言葉',ev:'yamai',t:'「銀は、使えば、なくなる。土は、なくならん」'},
   {a:'egi',b:'toke2',l:'むかしの自分',m:.45,ev:'tugi845',t:'トーケは、はじめて海へ出た日の自分とスヴェンを、エギルに重ねていた。'},
   {a:'asge',b:'toke2',l:'841年のかしら',m:.4,ev:'rouen',t:'841年の船団にも、トーケは、かじ取りとして乗っていた。'}]}
@@ -2131,7 +2131,7 @@ WORKS.hakari=async function(){
   return `<svg viewBox="0 0 300 132" style="width:100%;max-height:150px;display:block"><path d="M150 126 V22" stroke="#6a4a2c" stroke-width="6"/><path d="M118 127 H182" stroke="#6a4a2c" stroke-width="7" stroke-linecap="round"/><g transform="rotate(${a} 150 24)"><path d="M66 24 H234" stroke="#c8a04a" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="24" r="6" fill="#e8c86a" stroke="#7a5a1e" stroke-width="1.6"/></g><g transform="translate(68 ${26-y})">${L(0,1,`<path d="M-14 45 L-11 24 H11 L14 45Z" fill="#5c5f66" stroke="#2e3036" stroke-width="1.6"/><text x="0" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${q.m}</text>`)}</g><g transform="translate(232 ${26+y})">${L(0,1,gin)}</g></svg>`;};
  for(let r=0;r<3;r++){const q=Q[r],on=new Set();let done=false,msg='';
   while(!done){const w=q.s.reduce((a,x,i)=>a+(on.has(i)?x[2]:0),0),d=w-q.m,a=Math.max(-9,Math.min(9,d*2.2));
-   wkSet(`${D((r+1)+'／3')}<b class="t">銀を、はかる</b><p>${d===0?'つり合った。どちらのさらも、同じ重さだ。':msg||q.t}</p>${sv(q,on,a)}<div class="opts" style="display:grid;gap:6px;grid-template-columns:repeat(${q.s.length>4?3:2},1fr)">${q.s.map(([k,n,v],i)=>`<button class="gn${on.has(i)?' on':''}" data-v="${i}"><svg viewBox="-20 4 40 28">${GIN2D[k](0)}</svg><span>${n}<br><b>重さ${v}</b></span></button>`).join('')}</div>`);
+   wkSet(`${D((r+1)+'／3')}<b class="t">銀を、はかる</b><p>${d===0?'つり合った。どちらのさらも、同じ重さだ。':msg||q.t}</p>${sv(q,on,a)}<div class="opts" style="display:grid;gap:6px;grid-template-columns:repeat(${q.s.length>4?3:4},1fr)">${q.s.map(([k,n,v],i)=>`<button class="gn${on.has(i)?' on':''}" data-v="${i}"><svg viewBox="-20 4 40 28">${GIN2D[k](0)}</svg><span>${n}<br><b>重さ${v}</b></span></button>`).join('')}</div>`);
    if(d===0){wkFx('つり合った！',true);await wait(1100);done=true;break;}
    const v=+await wkWait('.gn');if(on.has(v))on.delete(v);else on.add(v);const e=q.s.reduce((s,x,i)=>s+(on.has(i)?x[2]:0),0)-q.m;msg=e>0?'銀のほうが重い。どれかを、おろしてみよう。':e<0?'まだ、おもりのほうが重い。':q.t;}}
  wkSet(`${D()}<b class="t">七千ポンドの銀</b><p>これを、何度も何度もくり返して、ようやく七千ポンドになる。教会のさらも、銀貨も、うでわも、ただの重さになって、船につまれていった。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');W.classList.remove('on');
