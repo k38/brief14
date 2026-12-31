@@ -3,7 +3,7 @@
 土台は「ノルマン・コンクエスト」（k38/brief12、12/30 の main `783dd1c`）。場面・台本・戦い・記録は新しく作り、しくみと部品だけを写した。顔の部品 `kaolib.js` はカール大帝（k38/brief13）から。**brief12・brief13 には手を入れない。**
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** `chapters/c01/` を直して `python3 chapters/ch01.py && python3 build.py && node --check /tmp/g.js`。新しい章は `chapters/ch07.py`・`c07/` を足す（道具は `chapters/lib.py`、手本は `ch06.py`）。
+- **`src.html` は、じかに書きかえない。** `chapters/c01/` を直して `python3 chapters/ch01.py && python3 build.py && node --check /tmp/g.js`。新しい章は `chapters/ch08.py`・`c08/` を足す（道具は `chapters/lib.py`、手本は `ch07.py`）。
 - 公開：`tools/ship.sh "題"`（brief14 に push される。記録の写真 `kiroku/` も作り直す）。保存の名前は `rollo_v1`。
 - 曲：物語 `bgm/shield.mp3`（Shadow of the Shield Wall）、戦い `bgm/gale.mp3`（Iron Against the Gale）。勝ち・負け・「政敵」はシリーズ共通。
 - 章の案と事実メモは、プロジェクトの資料「試作22_ロロ」。
@@ -11,7 +11,7 @@
 - 部品：`nagaya(k)` 北の長い家、`kogi9({k,sail,cr,ryu,tate,aki,nuku})` 人の乗る船（`cr` こぐ人、`aki` 空いた席、動きは `kogu9`）、`ryusen` 遠くの船、`kaiM` かい、`hosizao` 干し魚、`amiM` あみ、`itidai` 市の台、`miharu` 見はり台、`nagaro` 長い炉、`sunaG`・`umiW` 砂浜と海。立ち絵の服は `kitaF`（北の人）`onnaF`（女の人のブローチ）。
 - 丸い盾に `s2` だけ書くと十字のもようになる。北の人の盾には `sp:'h'` をつける。
 - 第1章の戦い：`esc:4`。水くみの仲間 `ref`（移2）を4部隊、`u` へ。4ターンめに右の船が出て、右の `u` が砂 `s` になる（`turnSN`）。同じターンに守りの隊長。自動：`bot.py 1 attack` で4ターン・評価S、`end` は敗北。
-- **組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 build.py && node --check /tmp/g.js`**（章がふえたら続けて順に）。
+- **組み立ては `python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 build.py && node --check /tmp/g.js`**（章がふえたら続けて順に）。
 - 第2章（`ch02.py`・`c02/`）：場面 `kud`(base 841年の川/kisi 両岸の軍/kae 銀をつんで帰る) `rou`(base 焼けたルーアン/toku 買いもどし) `den`（サン・ドニの教会の中） `kis`（戦いのあとの岸） `par`(base 島の町/naka 人のいない町/jin 病の陣/yoru ウルフの天幕/gin 銀の山と作業)。地図 rou2/par2/kae2。`bubun.js` は、ほかのゲームから写した部品（`basiF` 教会、`yakeie`・`yakeA`・`yakeK` 焼けあと、`watasi` わたし舟）。
 - 第2章の部品：`teboK(key,x,s,色)` 川の土手（奥へのびる岸）、`ginY(0|1)` 銀の山、`tenbinM` てんびん、`nemuru(q,人,x,z,r)` 毛皮をかけてあおむけにねる人（頭は +z）。`kogi9({tomo:0})`＝ともの、うずまきなし。`gun(…,'fk')`＝9世紀のフランクの兵（丸い盾）。**`gun` の `'f'` はたこ形の盾なので、このゲームでは使わない。**
 - 人：大人のトーケ `tokh`（戦い `tokk2`、すわる `toks:sit`、立ち絵 `toke2`・`toke2s`）、年をとったウルフ `uloh`（`ulo`、`ulf2`・`ulf2n`）、エギル `egih`（少年）`egih2`（大人、`egk`、`egi`・`egi2`・`egi2s`）、レギンヘリ `regh`/`regk`、王シャルル `sya`、修道士 `gr`・`p9`。
@@ -30,6 +30,9 @@
 - 第6章の部品：`hone6()` 組み立てとちゅうの家、`taru6()` たるき、`kuzuK(種,長さ)` くずれた城壁、`yagura6()` 屋根のない弓兵のやぐら。人：大司教 `fr6`、ベルタ `berh`、シグフレド `sigh`、ハスティング `hash`、アルトラン `alth`（戦い `altk`）、水くみの兵 `mzk1`・`mzk2`。
 - 作業 `mati6`：問い3つ（どうする・約束・船のつなぎ場）と、棟木を引き上げるゲージ3回（`SC.ruan.api.go(i,ok)`）。
 - 第6章の戦い `ponb6`：`F.mizu`（とりでの水、はじめ `MIZN6`＝5）がターンごとに1へり、水くみの兵（`mizE`。`goal` は、あいている近い水くみ場を返す）が `s` に着くと1ふえる（`onGoal`）。0で勝ち、15ターンめで負け。画面の上の表示は `hud:()=>文字`（どの戦いでも使える）。部隊に `yy` を書くと、その高さに立つ。自動：`bot.py 6 mizu`（4つの水くみ場に立つ）で6ターン・評価A、`attack`・`end` は敗北。
+- 第7章（`ch07.py`・`c07/`）：場面 `par7`（川ごしのパリと橋の塔） `kyo7`（司教のやかた） `tou7`（塔の前。hi 一日めの夕方/asa 高くなった塔/abu 油のふる昼/yu 夕方の陣） `ue7`（夜の塔の上。base/ok）。地図は使わない。`sima7(大きさ)`＝第2章のパリの島を `ch07.py` が取り出したもの。
+- 第7章の部品：`tou7M(0|1)` 橋の塔（石の土台だけ／木の階をのせた）、`hasi7(長さ)` 低い橋、`nemu7` 毛布をかけて横になる人（`nemuru` より見やすい）。人：ゴズラン `goz7`、オド `odoh`（戦い `odok`）、大工 `dai7`、動けない仲間 `sit7`。
+- 第7章の戦い `pari9`：`ref`＋`pin` の部隊は動けない。`onCheck:kabau7`（`checkEnd` のたびに動く、どの戦いでも使える）が、となりに味方が来た部隊を動けるようにする。`abuE` が、つぎのターンに油・石の落ちるマスを決め、オレンジの印を出す。`esc:4`、`HI7`＝9ターンめで日ぐれの負け。4ターンめから光が夕方になる。自動：`bot.py 7 tasu` で4ターン・評価A、`attack`・`end` は敗北。
 
 ---
 （ここから下は、brief12 と、その前の brief6 から引きついだ説明。場面と章の話は、このゲームにはない）
