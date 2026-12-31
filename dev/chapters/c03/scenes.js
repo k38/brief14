@@ -15,7 +15,7 @@ function scSim(){seed=4051;const g=new THREE.Group();const sF=sky('#9aa8b6','#df
  const KS=['fuyu','haru','kaki','ato','nise','ue','hana','saru'],P=PH(g,KS),k=KIT(g,P),G='#8c9058',A={N:new THREE.Group(),S:new THREE.Group()};g.add(A.N,A.S);
  const w=mizuK(110,13,0,.02,-11.6);g.add(w);
  const kisiA=(q,gc,y)=>{jiG(q,gc,y?{sd:4053,cs:['#eef2f4','#c8d0d4','#d4dadd'],np:130,n:26,ni:30,nr:5,tc:'#c0c8cc',z1:-4.6}:{sd:4055,np:150,n:150,z1:-4.6,tc:'#7c6e4c'});kisi(q,-5.3,1,gc,y?{sd:4057,c:'#c4c8c6',c2:'#7e7a6c',nr:12}:{sd:4057,c:'#8e7e5c',c2:'#6a5c42',nr:12});const m=mesh(new THREE.PlaneGeometry(130,34).rotateX(-Math.PI/2),M(y?'#d6dcdf':'#84905c'),0,.05,-34.6,false);q.add(m);kisi(q,-17.6,-1,y?'#d6dcdf':'#84905c',{sd:4059,nr:8});
-  hayasi(q,'sm'+y,24,(r,i)=>[(r()*2-1)*20,.04,-22-r()*7],y?['#8a8478','#9a9488','#7e786e']:['#6c7e52','#7c8c5a','#647648'],1.4,.9);okaRow(q,5,-64,-54,-34,34,y?'#c8d0d8':'#8a9a8c');
+  const at=(r,i)=>[(r()*2-1)*20,.04,-22-r()*7];y?hayasiF(q,'smF',18,at,3.2,1.3):hayasi(q,'sm'+y,24,at,['#6c7e52','#7c8c5a','#647648'],1.4,.9);okaRow(q,5,-64,-54,-34,34,y?'#c8d0d8':'#8a9a8c');
   for(const [x,z,r,v] of [[-2.2,-3.25,.95,0],[2.45,-3.3,-1.0,1],[-4.7,-3.0,.8,1],[5.0,-3.2,-.8,0]])q.add(place(koya9(v,y),x,0,z,r,1.05));
   for(const x of [-2.75,2.75])q.add(place(kuiS(20,y),x,0,-4.55,0,1.15));};
  kisiA(A.S,G,0);kisiA(A.N,'#e2e7ea',1);

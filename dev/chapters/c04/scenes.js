@@ -20,7 +20,7 @@ function scYak4(){seed=4121;const g=new THREE.Group();g.add(sky('#0c0a08','#1a12
  return scRet({g,fog:['#1c140e',9,26],cams,on(v){const n=P[v]?v:'base';for(const q of KS)vis(P[q],q===n);},update(t){k.tick(t,undefined,1.4,.004);kh.tick(t);}});}
 /* 朝のとりで。林の間の道を、王の兵がにげていく */
 function scTor4(){seed=4131;const g=new THREE.Group();g.add(sky('#8a9ab4','#ecd8c0','#8a8c84'));const sun=dayL(g);dayN(g,sun);const P=PH(g,['base']),q=P.base,k=KIT(g,P),G='#868c5a';jiG(q,G,{sd:4133,np:180,n:180,gap:(x,z)=>Math.abs(x+z*.02)<.95});
- /* 道 */q.add(baked('miti4',()=>{const f=new THREE.Group(),r=RN(4135);for(let i=0;i<130;i++){const z=3-r()*26,m=mesh(HX8(),M(['#948b60','#9a8f64','#8e845a'][i%3]),(r()*2-1)*.75,.008+i*.0002,z);m.scale.set(.3+r()*.5,1,.3+r()*.4);f.add(m);}for(const s of [-1,1])for(let i=0;i<60;i++){const m=mesh(HX8(),M(['#a08e66','#988660'][i%2]),s*.42+(r()-.5)*.1,.036+i*.0001,3-i*.42);m.scale.set(.2+r()*.1,1,.5);f.add(m);}return f;},null,false));
+ /* 道 */tutimiti(q,0,3.2,-23,1.5,'#a39466',{gc:G,W1:1.3,sd:4135,wr:.24});
  hayasi(q,'tr4',64,(r,i)=>{const s=i%2?1:-1,z=-5.2-r()*17;return[s*(1.9+r()*(3.5+(-z)*.35)),0,z];},['#5c6e46','#667850','#54663f'],1.7,1.0);okaRow(q,3,-60,-50,-30,30,'#98a0a0');
  /* とりでの、さくの切れ目 */for(const x of [-2.95,2.95])q.add(place(kuiS(22),x,0,-2.6,0,1.25));for(const x of [-1.15,1.15])q.add(baked('mon4'+x,()=>{const f=new THREE.Group();cy(f,.13,.15,2.0,'#5e4329',x,1.0,-2.6,0,0,0,9);cy(f,.16,.13,.12,'#4a3422',x,2.03,-2.6,0,0,0,9);return f;}));
  /* にげる王の兵 */for(const [s,x,z,r] of [['ouk1',-.35,-8.6,.05],['ouk2',.4,-9.3,-.05],['ouk3',-.1,-10.4,.0],['ouk1',.55,-11.4,.1]])k.p('base',s,x,z,r,1.46);
