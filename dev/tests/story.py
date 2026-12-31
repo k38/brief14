@@ -21,12 +21,14 @@ async def main():
         print(i,'-- 作業',flush=True);await pg.wait_for_timeout(1500);tried=False
         for k in range(60):
           if not await pg.locator('#wk.on').count():break
-          if await pg.locator('#wk .opt').count():
+          if await pg.locator('#wk .opt[data-v=ok]').count():
             if not tried:
               tried=True;await pg.screenshot(path=f'/tmp/st_{CI}_w{k}.png')
               for q in range(await pg.locator('#wk .opt:not([data-v=ok])').count()):
                 await pg.locator('#wk .opt:not([data-v=ok])').nth(q).click();await pg.wait_for_timeout(1500);await pg.screenshot(path=f'/tmp/st_{CI}_wn{q}.png');await J('#wk .wkgo');await pg.wait_for_timeout(500)
             await J('#wk .opt[data-v=ok]');await pg.wait_for_timeout(1200);await pg.screenshot(path=f'/tmp/st_{CI}_wok.png');continue
+          if CI=='8' and await pg.locator('#wk .opt').count() and not await pg.locator('#wk .opt[data-v=ok]').count():   # 第8章「うしろの丸太」：まちがいを1つ選んでから、正しい丸太を選ぶ
+            t=await pg.inner_text('#wk .wkday');await pg.screenshot(path=f'/tmp/st_{CI}_m{k}.png');a={'1':0,'2':1,'3':2}[t.split('　')[-1][0]];await J(f'#wk .opt[data-v="{(a+1)%4}"]');await pg.wait_for_timeout(900);await pg.screenshot(path=f'/tmp/st_{CI}_mn.png');await J(f'#wk .opt[data-v="{a}"]');await pg.wait_for_timeout(1700);continue
           if await pg.locator('#wk .gn').count():   # 第2章「銀をはかる」：重すぎる物をのせてから、正しい組み合わせにする
             r=int((await pg.inner_text('#wk .wkday')).split('／')[0].split('　')[-1])-1
             for v in [[1,0,1,2],[1,0,1,2],[0,4,0,4,1,2,3]][r]:
