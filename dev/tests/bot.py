@@ -18,6 +18,8 @@ DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.
   if(vip)s+=.35*(Math.abs(vip.x-x)+Math.abs(vip.y-y));if(MAP.some(r=>r.includes('k'))&&y<(u.id==='hero'?7:4))s+=20;if(F.cart&&F.fr!==undefined&&y<=F.fr+1&&V)s+=6;if(weak)s=-D(es);if(MAP[y][x]==='r')s+=.4;if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 # ume＝城を守る戦い（第6章）用：歩兵が、さくの切れ目の内がわへ行って「さくを立てる」。すきまがなければ、いちばん近い敵の内がわで戦う
 UME="""()=>{const {U,S,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y);const es=U.filter(e=>!e.gone&&e.side==='e');let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(y<6||(at(x,y)&&at(x,y)!==u))continue;const op=c=>MAP[5][c]==='s'&&!at(c,5);let s=0;if(!u.cav&&y===6&&op(x))s-=20;else if(!u.cav){const g=[1,2,5,6].filter(op);s+=g.length?Math.min(...g.map(c=>Math.abs(c-x)+Math.abs(6-y))):0;}const D=Math.min(...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));if(u.pila>0)s+=Math.abs(D-2)*.8;else if(D===1)s-=u.hp>12?3:-3;else s+=D*.3;if(u.ld&&u.hp<16)s-=D*2;if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
+# osa＝第5章用：4ターンめまで「さくを立てる」、そのあとは、いちばん近い長（ld）をめざす
+OSA="""()=>{window.__osa=1;const {U,S}=window.__gal();const u=S.sel;if(!S.R)return null;const L=U.filter(e=>!e.gone&&e.side==='e'&&e.ld),E=U.filter(e=>!e.gone&&e.side==='e');const T=L.filter(e=>Math.abs(e.x-u.x)+Math.abs(e.y-u.y)<8);const G=(T.length?T:E);if(!G.length)return [u.x,u.y];let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(U.some(o=>o!==u&&!o.gone&&o.x===x&&o.y===y))continue;const q=Math.min(...G.map(e=>Math.abs(Math.abs(e.x-x)+Math.abs(e.y-y)-(u.pila>0?2:1))))+(y<5&&!T.length?3:0);if(!b||q<b[2])b=[x,y,q];}return b?[b[0],b[1]]:[u.x,u.y];}"""
 # oi＝第7章用：はじめの2ターンは待ち、うわさが広がったら大将がまん中へ出て「かぶとを上げる」。そのあとは、丘をおりた敵（oi）だけをかこむ
 OIU="""()=>{const {U,S,F,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const es=U.filter(e=>!e.gone&&e.side==='e'&&e.oi),at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y);if(!es.length)return [u.x,u.y];if(F.uwa===1)return [u.x,u.y];let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(y<3||(at(x,y)&&at(x,y)!==u))continue;const D=es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)),m=Math.min(...D);let s=u.pila>0?Math.abs(m-2)*2:m;if(!u.pila&&m===1)s-=es.filter((e,i)=>D[i]===1).reduce((a,e)=>Math.max(a,(30-e.hp)/12),0);if(u.ld&&u.hp<14)s=-m;if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
 # nige＝第8章用：壁の左のほうへ2〜3部隊だけ寄せて「にげるふり」。おりてきた敵をかこむ。夕方からはハロルドをめざす
@@ -69,7 +71,7 @@ async def main():
       if st[1]=='idle':
         r=await pg.evaluate(PICK)
         if not r: await pg.wait_for_timeout(300);continue
-        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else zz if (zz:=(await pg.evaluate(ASAU) if CI=='11' else None)) else await pg.evaluate(UMAU) if MODE in ('uma','aruku') else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(NIGA) if MODE in ('nigasu','sute') else await pg.evaluate(HORU) if MODE=='hori' else await pg.evaluate(NIGU) if MODE=='nige' else await pg.evaluate(OIU) if MODE=='oi' else await pg.evaluate(DEST,MODE=='fire')
+        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else zz if (zz:=(await pg.evaluate(ASAU) if CI=='11' else None)) else await pg.evaluate(UMAU) if MODE in ('uma','aruku') else await pg.evaluate(UME) if MODE=='ume' or (MODE in ('maze','osa') and st[3]<=4) else await pg.evaluate(OSA) if MODE=='osa' else await pg.evaluate(NIGA) if MODE in ('nigasu','sute') else await pg.evaluate(HORU) if MODE=='hori' else await pg.evaluate(NIGU) if MODE=='nige' else await pg.evaluate(OIU) if MODE=='oi' else await pg.evaluate(DEST,MODE=='fire')
         if d: await pg.evaluate(f"()=>window.__gal().onTile({d[0]},{d[1]})")
         await pg.wait_for_timeout(500);continue
       if st[1]=='act':
@@ -91,7 +93,7 @@ async def main():
           if a:
             await btn(a);await pg.wait_for_timeout(150)
             if not await pg.query_selector('#panel button[data-a=ok]'):
-              tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.ridge)||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await pg.evaluate(f"()=>window.__gal().onTile({tg[0]},{tg[1]})");await pg.wait_for_timeout(100)
+              tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.ridge)||(window.__osa&&T.find(e=>e.ld))||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await pg.evaluate(f"()=>window.__gal().onTile({tg[0]},{tg[1]})");await pg.wait_for_timeout(100)
             await btn('ok');await pg.wait_for_timeout(900);continue
           await btn('wait')
         except Exception as e: print('miss',str(e)[-120:].replace('\n',' '),await pg.evaluate("()=>{const S=window.__gal().S;return [S.mode,S.act,S.targets&&S.targets.map(t=>t.id),S.tgt&&S.tgt.id,document.querySelector('#panel').innerText]}"),flush=True);await pg.wait_for_timeout(300)
