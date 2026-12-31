@@ -46,6 +46,7 @@ async def main():
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     if MODE=='miru': await pg.evaluate("()=>{window.__miru=1;window.__capt={c:'I',ids:['li','k1','k2','s1','s2','g1']}}")
     if MODE=='mamoru': await pg.evaluate("()=>{window.__sasu={v3:[3,8],v4:[4,8]}}")   # 第3章：2部隊を船つき場の前に残す
+    if MODE=='mizu': await pg.evaluate("()=>{window.__sasu={v1:[0,4],w1:[0,7],v2:[7,5],w2:[7,8]}}")   # 第6章：4つの水くみ場に立つ
     if MODE=='fusagu': await pg.evaluate("()=>{window.__sasu={ul:[1,5],eg:[1,2]}}")
     if MODE=='aruku': await pg.evaluate('()=>{window.__aruku=1}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
