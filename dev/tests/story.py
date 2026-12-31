@@ -27,6 +27,14 @@ async def main():
               for q in range(await pg.locator('#wk .opt:not([data-v=ok])').count()):
                 await pg.locator('#wk .opt:not([data-v=ok])').nth(q).click();await pg.wait_for_timeout(1500);await pg.screenshot(path=f'/tmp/st_{CI}_wn{q}.png');await J('#wk .wkgo');await pg.wait_for_timeout(500)
             await J('#wk .opt[data-v=ok]');await pg.wait_for_timeout(1200);await pg.screenshot(path=f'/tmp/st_{CI}_wok.png');continue
+          if CI=='14' and await pg.locator('#wk .gn').count():   # 第14章「どんな順番で、返す？」：先に返す順番をためしてから、正しい順番にする
+            if not getattr(main,'y14',0):
+              main.y14=1
+              for v in ['bas','oku','sita','tika']: await J(f'#wk .gn[data-v="{v}"]');await pg.wait_for_timeout(200)
+              await pg.screenshot(path='/tmp/st_14_y1.png');await J('#wk .wkgo');await pg.wait_for_timeout(700);await pg.screenshot(path='/tmp/st_14_y2.png')
+              for v in ['sita','tika','oku']: await J(f'#wk .gn[data-v="{v}"]');await pg.wait_for_timeout(200)
+              await pg.screenshot(path='/tmp/st_14_y3.png')
+            await J('#wk .wkgo');await pg.wait_for_timeout(1700);continue
           if CI=='11' and await pg.locator('#wk .gn').count():   # 第11章「何を、約束する？」：だめな組み合わせを1つためしてから、正しい3つをえらぶ
             if not getattr(main,'y11',0):
               main.y11=1

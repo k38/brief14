@@ -19,7 +19,7 @@ function scUu13(){seed=13061;const g=new THREE.Group();g.add(sky('#8292a8','#dcc
  for(const [x,z,s] of [[-1.9,-15.9,1.6],[3.6,-16,1.3]]){k.f1('base',x,y(x,z)+1.2,z-7,s);k.ke('base',x,y(x,z)+2.0,z-7,{s:1.7,h:7,a:.65,c:'#4a4440',n:13,dx:2.4,v:.06});}
  {const r=RN(13069),L=[];for(let i=0;i<60;i++){const x=-6.5+(i%15)*.9+r()*.4,z=-11.4+Math.floor(i/15)*1.0+r()*.3;L.push([x,z,Math.PI+(r()-.5)*.3,0,Math.max(0,y(x,z))]);}O.add(gun('uu13',L,'fk',1.2));}for(const [x,c] of [[-3.6,'#2f4a72'],[.4,'#c8a02a'],[4.2,'#2f4a72']])q.add(place(hata(c),x,0,-13.6,0,1.9));
  /* 右に海 */{const w=mizuK(40,60,28,.035,-34);w.userData.iro('#5a7a88','#86a0a6','#c0ceca','#f6faf6',.4,1);q.add(w);}hayasi(q,'uu13',14,(r,i)=>[-8-r()*8,0,-12-r()*8],['#7c8c5a','#8a8a4e'],1.5,.8);okaRow(q,4,-64,-54,-34,8,'#8a968c');
- put(q,'rolg2',-.85,.1,Math.PI-.75,1.64);put(q,'eing',.75,.05,Math.PI+.75,1.42);for(const [n,x,z,a] of [['vkb',-1.8,-.9,Math.PI-.2],['vka',1.7,-.9,Math.PI+.2],['vkc',.1,-1.6,Math.PI],['wkk2',-2.6,-1.6,Math.PI]])k.p('base',n,x,z,a,1.48);
+ put(q,'rolg2',-.85,.1,Math.PI-.75,1.64);put(q,'eing',.75,.05,Math.PI+.75,1.42);for(const [n,x,z,a] of [['vkb',-1.8,-.9,-.15],['vka',1.7,-.9,.15],['vkc',.1,-1.6,0],['wkk2',-2.6,-1.6,-.1]])k.p('base',n,x,z,a,1.48);
  const cams={base:[0,1.9,-4.4,.03,1.9,8.8]};return scRet({g,fog:['#d4c8b4',20,76],cams,on(){hikari(g,sun,'c',{i:.66});},update(t){k.tick(t,undefined,1.6,.007);}});}
 /* 夕方の海べ。むこうに燃えるとりで */
 function scHa13(){seed=13081;const g=new THREE.Group();g.add(sky('#3c4468','#d88a68','#544e54'));const sun=dayL(g);dayN(g,sun);const P=PH(g,['base']),q=P.base,k=KIT(g,P);sunaG(q,13083,'#a08c6e');umiW(q,-3.2,13085,['#3c4a64','#6c6478','#c88a70','#ffd0a4',.42,1],'#a08c6e');
