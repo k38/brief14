@@ -18,7 +18,7 @@ async def main():
   L=zenbu() if '--all' in sys.argv else [a.split(',') for a in sys.argv[1:]]
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    pg=await b.new_page(viewport={'width':375,'height':595},device_scale_factor=2);pg.on('pageerror',lambda e:print('ERR',e))
+    pg=await b.new_page(viewport={'width':375,'height':595},device_scale_factor=2);pg.on('pageerror',lambda e:print('ERR',e));pg.on('console',lambda m:print('LOG',m.text) if 'とどか' in m.text or 'error' in m.type else None)
     h=open('test.html').read();m=re.search(r'([A-Za-z_]\w*)=new THREE\.WebGLRenderer',h)
     async def ok(route):
       await route.fulfill(body=h.replace('window.__gal=()=>','window.__inf=()=>[%s.info.render.calls,%s.info.render.triangles];window.__gal=()=>'%(m[1],m[1]),1),content_type='text/html; charset=utf-8')
