@@ -3,7 +3,7 @@ const teboK=(key,x,s,col='#8c9560',o={})=>baked('tebo'+key,()=>{const g=new THRE
  R.slice(0,-1).forEach(([a,h],j)=>{const [b,h2]=R[j+1],P=[];for(let i=0;i<Z.length-1;i++){const p=(u,y,z)=>[x+s*(u+(j<4&&u<4?n(z,s):0)),y,z],A=p(a,h,Z[i]),B=p(b,h2,Z[i]),D=p(a,h,Z[i+1]),E=p(b,h2,Z[i+1]);P.push(...A,...B,...E,...A,...E,...D);}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.computeVertexNormals();if(s>0){}g.add(mesh(G,M(C[j],{side:THREE.DoubleSide})));});
  for(let i=0;i<70;i++){const z=6-r()*34,u=1.3+r()*5,m=mesh(HX8(),M([iroM(col,.035),iroM(col,-.035),'#a8a66e'][i%3]),x+s*(u+n(z,s)),.5+(u<1.8?-.1:.02)+i*.0002,z);m.scale.set(.4+r()*1.0,1,.4+r()*.8);if(u>2.2)g.add(m);}
  for(let i=0;i<130;i++){const z=6-r()*24,u=1.5+r()*3.6,X=x+s*(u+n(z,s)),y=u<1.7?.38:.44;for(let k=0;k<3;k++)segM(g,[X,y,z],[X+(k-1)*.06,y+.18+r()*.1,z+(r()-.5)*.05],.014,.006,['#98a062','#7e8850','#aaa66c'][(i+k)%3]);}
- for(let i=0;i<34;i++){const z=6-r()*26,m=mesh(RK(),M(['#8f897c','#a09a8c','#7e786c'][i%3]),x+s*(.1+r()*.5+n(z,s)),.0,z);m.scale.set(.4+r()*.6,.3,.4+r()*.5);m.rotation.y=r()*3;g.add(m);}return g;});
+ for(let i=0;i<34;i++){const z=6-r()*26,m=mesh(RK(),M(['#8f897c','#a09a8c','#7e786c'][i%3]),x+s*(.1+r()*.5+n(z,s)),.0,z);m.scale.set(.4+r()*.6,.3,.4+r()*.5);m.rotation.y=r()*3;g.add(m);}return g;},VCJ);
 /* 銀貨・うでわ・のべぼうの山 */
 /* 銀の山（km さん 1/1「汚い」）：ばらまかず、形ごとにまとめる。銀貨は、うろこのように下から順に重ねる。k=0 大きな山 1 小さな山 2 のべ棒のつみ重ね 3 うでわと皿 */
 const ginY=(k=0)=>baked('ginY'+k,()=>{const g=new THREE.Group(),r=RN(3821+k),C=['#b9c0c6','#a9b1b8','#c8ced3','#b1b9c0'];
