@@ -13,13 +13,13 @@ function mkUnitsBY(){
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;});return a;}
 const gaw9=x=>x<3?0:x<5?1:2;
 function mih9(){const n=[0,0,0];U.forEach(u=>{if(u.mih&&!u.gone)n[gaw9(u.x)]++;});return n;}
-function hasi9F(x,y){const m=HASG9[key(x,y)];if(m){vis(m,1);const r=m.rotation.x;m.rotation.x=1.3;tween(.45,k=>{m.rotation.x=1.3+(r-1.3)*ease(k);});}F.hasi=1;}
+function hasi9F(x,y){const m=HASG9[key(x,y)];if(m){vis(m,1);/* かかったら、壁の上に立てる */const q=TILES[y*W+x];if(q){q.position.y+=1.03;q.scale.z=.74;}const r=m.rotation.x;m.rotation.x=1.3;tween(.45,k=>{m.rotation.x=1.3+(r-1.3)*ease(k);});}F.hasi=1;}
 /* 見はりの行き先：味方の多い所から順に。各所のはじめの1人は、はしごをかける所・門の前に立つ */
 async function hasiru9(){const c=[0,0,0];U.forEach(u=>{if(u.side==='r'&&!u.gone&&u.y>=4&&u.y<=6)c[gaw9(u.x)]++;});const G=U.filter(u=>u.mih&&!u.gone).sort((a,b)=>a.x-b.x),n=[0,0,0],PO=[[1,2,0],[3,4],[6,5,7]];
  for(let i=0;i<G.length;i++){let b=0,s=-1;for(const j of [1,0,2]){if(n[j]>=PO[j].length)continue;const v=(c[j]+1.3)/(n[j]+1);if(v>s+1e-6){s=v;b=j;}}n[b]++;}
  const T=[];n.forEach((q,j)=>T.push(...PO[j].slice(0,q)));T.sort((a,b)=>a-b);const mv=[];const use=new Set();
  G.forEach((u,i)=>{let x=u.x+Math.max(-3,Math.min(3,T[i]-u.x));while(use.has(x)||(MAP[3][x]==='g'&&unitAt(x,3)&&unitAt(x,3)!==u))x+=x<T[i]?-1:1;x=Math.max(0,Math.min(7,x));use.add(x);if(x!==u.x)mv.push([u,u.x,x]);});
- if(!mv.length)return;mv.forEach(([u,,x])=>{u.x=x;if(u.obj)u.obj.rotation.y=0;});pop(mv[0][0],'見はりが走る！','s');await tween(.75,k=>mv.forEach(([u,a,b])=>{const p=wp(a,3);p.x+=(b-a)*ease(k);u.obj.position.set(p.x,p.y+u.yy+Math.abs(Math.sin(k*14))*.06,p.z);}));mv.forEach(([u])=>{u.obj.rotation.y=defFace(u);});}
+ if(!mv.length)return;mv.forEach(([u,,x])=>{u.x=x;if(u.obj)u.obj.rotation.y=0;});pop(mv[0][0],'見はりが走る！','s');await tween(.75,k=>mv.forEach(([u,a,b])=>{const p=wp(a,3);p.x+=(b-a)*ease(k);u.obj.position.set(p.x,u.yy+Math.abs(Math.sin(k*14))*.06,p.z);}));mv.forEach(([u])=>{u.obj.rotation.y=defFace(u);});}
 async function turnBY(){const t=F.turn;S.busy=true;
  if(!U.some(u=>u.hasi&&!u.gone)&&!F.hasi){S.busy=false;await lose('はしごを、かける者がいなくなった');return;}
  if(t>=13){S.busy=false;await lose('となりの町から、助けの軍が着いた');return;}
@@ -31,9 +31,9 @@ function decorBY(g){g.userData.fires=[];for(const q in HASG9)delete HASG9[q];con
  /* 石の壁：上は、見はりの通る道 */ad(baked('kabe9',()=>{const f=new THREE.Group(),r=RN(9211),C=['#b8ae96','#aca188','#c6bca4','#9e947c'],w=W+7;bx(f,w,1.0,.72,C[1],0,.5,0);bx(f,w,.16,.86,C[3],0,.08,0);isiFc(f,r,C,W+.2,1.0,0,0,.36,0,.9,{h:.17,l:.3});for(const s of [-1,1])isiFc(f,r,C,3.3,1.0,s*(W/2+1.75),0,.36,0,.7,{h:.2,l:.36});for(let i=0;i<Math.round(w/.42);i++){const x=-w/2+.21+i*.42;if(Math.abs(x)<.0)continue;bx(f,.24,.17,.12,C[i%4],x,1.09,.32);}
   /* 門 */for(const s of [-1,1])bx(f,.3,1.5,.9,C[2],s*.95,.75,.04);archK(f,C,0,0,.4,1.3,.55,'#2a2018',9,.1);for(let i=0;i<8;i++)bx(f,.15,.95,.05,['#6a4a2c','#7a5836'][i%2],-.53+i*.151,.48,.43);for(const y of [.25,.72])bx(f,1.2,.06,.03,'#3a3632',0,y,.47);return f;}),0,0,Z);
  for(const s of [-1,1])ad(touBf(1.7,1.1),s*(W/2+.62),0,Z+.05);
- /* 門のうらの、かんぬき */ad(baked('kannuki',()=>{const f=new THREE.Group();bx(f,1.9,.14,.14,'#8a6438',0,.42,0);for(const s of [-1,1]){bx(f,.12,.5,.24,'#4a4038',s*.75,.32,.02);}return f;}),0,0,Z-.52);
+ /* 門のうらの、かんぬき *//* 町は、壁のうらが少し高い（入った部隊が、壁にかくれない） */ad(mesh(box(W+13,.4,13),M('#a39a80'),0,0,0),0,.2,Z-.36-6.5);ad(baked('kannuki',()=>{const f=new THREE.Group();bx(f,1.9,.14,.14,'#8a6438',0,.42,0);for(const s of [-1,1]){bx(f,.12,.5,.24,'#4a4038',s*.75,.32,.02);}return f;}),0,.42,Z-.56);
  for(const x of [1,6]){const p=wp(x,3),m=ad(baked('hasig9',()=>{const f=new THREE.Group();for(const s of [-1,1])segM(f,[s*.17,0,0],[s*.17,1.55,0],.032,.028,'#8a6438');for(let i=0;i<7;i++)bx(f,.36,.035,.035,'#c09458',0,.15+i*.21,0);return f;}),p.x,.02,Z+.78);m.rotation.x=-.34;vis(m,0);HASG9[key(x,3)]=m;for(let k=0;k<2;k++)ad(mesh(box(k?.74:.86,.02,k?.06:.1),M(k?'#ffe28a':'#c89a3a'),0,0,0,false),p.x,.9-k*.0,Z+.375+k*.008);}
- for(const [x,z,v,r] of [[-3.0,-.9,0,.1],[3.0,-1.0,1,-.1],[-1.5,-2.1,2,.05],[1.7,-2.2,0,0],[-4.6,-1.6,1,.2],[4.7,-1.8,2,-.2]])ad(kominka(v),x,0,T+z+(Math.abs(x)>2.5&&Math.abs(x)<4?.9:0),r,.95);ad(basiF(1),.2,0,T-3.0,0,.85);
+ for(const [x,z,v,r] of [[-3.0,-.9,0,.1],[3.0,-1.0,1,-.1],[-1.5,-2.1,2,.05],[1.7,-2.2,0,0],[-4.6,-1.6,1,.2],[4.7,-1.8,2,-.2]])ad(kominka(v),x,.4,T+z+(Math.abs(x)>2.5&&Math.abs(x)<4?.9:0),r,.95);ad(basiF(1),.2,.4,T-3.0,0,.85);
  for(let i=0;i<26;i++){const s=i%2?1:-1;ad(kigi(rr(1.1,1.7),['#6c7e52','#7c8c5a','#647648'][i%3]),s*(W/2+rr(.9,6)),0,rr(T+5,H/2+1));}
  for(let y=4;y<H;y++)for(let x=0;x<W;x++)if('Pn'.includes(MAP[y][x])&&rnd()<.4){const p=wp(x,y);for(let k=0;k<3;k++)ad(mesh(cone(.018,.13,4),M(['#7c8a4a','#a09a58'][k%2]),0,0,0,false),p.x+rr(-.4,.4),.1,p.z+rr(-.4,.4));}
  ad(hata('#a8382e'),-.4,0,H/2+.35,0,1.2);ad(hata('#4a5a3a'),W/2+.62,1.8,Z,0,1.3);}
