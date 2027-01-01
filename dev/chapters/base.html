@@ -847,6 +847,12 @@ function troop(g,kind,cols,rows,x0,z0,dx,dz,face,o={}){const ss=[];for(let r=0;r
 const step=(ss,t,sp=6,a=.03)=>ss.forEach(s=>{s.position.y=(s.userData.y0||0)+Math.abs(Math.sin(t*sp+(s.userData.b||0)))*a;});
 /* 点の光（たいまつなど） */
 function glowL(g,x,y,z,i=1,d=7,c='#ff9a50'){const l=new THREE.PointLight(c,i,d,1.6);l.position.set(x,y,z);g.add(l);return l;}
+/* 畑のうね（km さん 1/1「石だらけの畑と、そうでない畑の区別がつかない」）：土は、角ばった石の形（RK）で作らない。丸くつづくうねにする。
+   x0,x1=左右 z0=手前のうね n=うねの数 dz=間 h=高さ C=[うねの上,横,みぞ] */
+const uneD=(g,r,o)=>{const {x0,x1,z0,n,dz,h=.1,C}=o,m=Math.round((x1-x0)/.17),P=[],K=[],cl=C.map(c=>new THREE.Color(c)),t=new THREE.Color(),S=[[-.5,0,2],[-.3,.42,1],[-.1,1,0],[.12,.94,0],[.32,.38,1],[.5,0,2]],T=[];for(let j=0;j<n;j++){const w=Array.from({length:m+1},()=>[(r()-.5)*.07,.8+r()*.34]);T.push(w);const pt=(i,k)=>{const e=Math.min(1,i/1.6,(m-i)/1.6),[u,v]=S[k];return[x0+(x1-x0)*i/m,.012+v*h*w[i][1]*Math.max(.04,e),z0-j*dz+(u+w[i][0]*(1-Math.abs(u)*1.6))*dz];};
+ for(let i=0;i<m;i++)for(let k=0;k<5;k++){const a=pt(i,k),b=pt(i+1,k),c=pt(i,k+1),d=pt(i+1,k+1),q=.965+r()*.07;P.push(...a,...c,...b,...b,...c,...d);for(const s of [k,k+1,k,k,k+1,k+1]){t.copy(cl[S[s][2]]);K.push(t.r*q,t.g*q,t.b*q);}}}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('color',new THREE.Float32BufferAttribute(K,3));G.computeVertexNormals();g.add(mesh(G,new THREE.MeshPhongMaterial({vertexColors:true})));};
+/* 麦の若い葉のかぶ */const nae=(g,r,x,y,z,h,C)=>{for(let e=0;e<3;e++){const a=r()*6.28,m=mesh(cone(.016,h*(.8+r()*.4),3),M(C[Math.floor(r()*C.length)]),x+Math.cos(a)*.022,y+h*.42,z+Math.sin(a)*.022);m.rotation.set(Math.sin(a)*.3,0,-Math.cos(a)*.3);g.add(m);}};
 /* 岩の山（km さん 1/1「雲や山の表現が雑すぎる」）：尾根と谷のある起伏を作り、急な所は岩、ゆるい所は草か雪にする。w,d=広さ h=高さ C=[岩の明るい色,暗い色,上の色,ふもとの色] sn=上の色になる高さ（0〜1） pk=[[x,z,高さ],…] 峰（-1〜1） */
 const mineG=(key,sd,o)=>baked('mine'+key,()=>{const r=RN(sd),T=Array.from({length:400},()=>r()),N=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,f=(i,j)=>T[(((i%20)+20)%20)*20+(((j%20)+20)%20)],p=u*u*(3-2*u),q=v*v*(3-2*v);return(f(a,b)*(1-p)+f(a+1,b)*p)*(1-q)+(f(a,b+1)*(1-p)+f(a+1,b+1)*p)*q;},rg=(x,y)=>1-Math.abs(N(x,y)*2-1),{w,d,h,pk=[[0,0,1]],nx=34,nz=18,C,sn=.6,ar=.55}=o;
  const H=(x,z)=>{let m=0;for(const [a,c,k] of pk)m=Math.max(m,k*Math.pow(Math.max(0,1-Math.hypot((x-a)*(o.sx||1.1),z-c)),1.15));const e=rg(x*2.3+3,z*2.3)*.6+rg(x*5+9,z*5)*.28+N(x*11,z*11)*.14;return m*(1-ar+ar*e*1.25);};
